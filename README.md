@@ -10,7 +10,7 @@ Mellow AI is a Windows desktop assistant with a dark, rounded interface and a sm
 - File attachments, voice input, read aloud, web search and research controls, custom instructions, response style, themes, and memory settings.
 - Connector and creative studio screens that clearly show which integrations are previews.
 - A mock chat provider that works offline. Model API adapters are interfaces/placeholders; adding a key does not yet connect a live model.
-- SQLite persistence for chats, projects, and app settings. API keys are saved through Rust into Windows Credential Manager.
+- SQLite persistence for chats, projects, and app settings. Separate Chat, Audio, Image, Video, and Search API key slots save through Rust into Windows Credential Manager; live provider adapters still need provider details and wiring.
 - Rounded-square icon exports at 16, 32, 48, 64, 128, 256, and 512 pixels, a multi-size ICO, and a small sparkle-only treatment at 16 and 32 pixels.
 
 ## Run on Windows

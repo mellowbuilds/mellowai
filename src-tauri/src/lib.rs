@@ -26,11 +26,20 @@ fn delete_api_key(provider: String) -> Result<(), String> {
     }
 }
 
+#[tauri::command]
+fn has_api_key(provider: String) -> Result<bool, String> {
+    match credential_entry(&provider)?.get_password() {
+        Ok(_) => Ok(true),
+        Err(keyring::Error::NoEntry) => Ok(false),
+        Err(error) => Err(format!("Could not check the saved key: {error}")),
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_sql::Builder::default().build())
-        .invoke_handler(tauri::generate_handler![set_api_key, delete_api_key])
+        .invoke_handler(tauri::generate_handler![set_api_key, delete_api_key, has_api_key])
         .run(tauri::generate_context!())
         .expect("Mellow AI desktop runtime failed");
 }
